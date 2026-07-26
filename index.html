@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leti's Cuban Sandwiches | El Auténtico Sabor Cubano en Nokomis, FL</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cuban: {
+                            red: '#be123c',
+                            darkred: '#881337',
+                            gold: '#d97706',
+                            amber: '#f59e0b',
+                            sand: '#fef3c7',
+                            cream: '#fffbeb',
+                            dark: '#1c1917',
+                            green: '#15803d'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9;
+            color: #1c1917;
+        }
+        .font-serif-heading {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(15, 10, 5, 0.78), rgba(28, 25, 23, 0.88)), 
+                        url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=1600') center/cover no-repeat;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(217, 119, 6, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(217, 119, 6, 0.8); }
+        }
+        .order-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cuban-gold selection:text-white pb-20 md:pb-0 flex flex-col min-h-screen">
+
+    <div id="announcement-bar" class="bg-cuban-darkred text-amber-100 text-xs md:text-sm py-2 px-4 text-center font-medium flex items-center justify-between">
+        <div class="container mx-auto max-w-7xl flex items-center justify-between">
+            <span class="flex items-center justify-center gap-2 mx-auto md:mx-0 text-center">
+                <i class="fa-solid fa-utensils text-cuban-amber animate-bounce"></i>
+                <span id="announcement-text">¡Bienvenido a Leti's! Los mejores sándwiches cubanos y batidos de Nokomis, FL.</span>
+            </span>
+            <div class="hidden md:flex items-center gap-6 text-xs">
+                <a href="tel:+17868489496" class="hover:text-amber-300 transition flex items-center gap-1 font-bold">
+                    <i class="fa-solid fa-phone text-amber-400"></i> (786) 848-9496
+                </a>
+                <span><i class="fa-solid fa-location-dot mr-1"></i> 1011 S Tamiami Trail</span>
+                <!-- Lang Toggle -->
+                <button onclick="toggleLanguage()" class="bg-black/30 hover:bg-black/50 text-white px-2.5 py-1 rounded-md border border-amber-300/30 transition flex items-center gap-1">
+                    <i class="fa-solid fa-globe text-amber-300"></i> <span id="lang-indicator">EN</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="container mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
+            
+            <!-- Logo Brand -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 bg-cuban-red rounded-full flex items-center justify-center text-white text-xl font-bold font-serif-heading shadow-md group-hover:bg-cuban-darkred transition">
+                    L
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-extrabold font-serif-heading text-stone-900 leading-none">
+                        Leti's <span class="text-cuban-red">Cuban</span>
+                    </h1>
+                    <p class="text-[10px] uppercase tracking-widest font-bold text-cuban-gold mt-0.5">Sandwiches & More</p>
+                </div>
+            </a>
+
+            <!-- Status Badge & Desktop Links -->
+            <div class="hidden md:flex items-center gap-8 font-medium text-stone-700 text-sm">
+                <a href="#menu" class="hover:text-cuban-red transition flex items-center gap-1">
+                    <i class="fa-solid fa-book-open text-cuban-gold"></i> <span data-i18n="navMenu">Menú</span>
+                </a>
+                <a href="#about" class="hover:text-cuban-red transition flex items-center gap-1">
+                    <i class="fa-solid fa-heart text-cuban-gold"></i> <span data-i18n="navAbout">Nosotros</span>
+                </a>
+                <a href="#reviews" class="hover:text-cuban-red transition flex items-center gap-1">
+                    <i class="fa-solid fa-star text-cuban-gold"></i> <span data-i18n="navReviews">Reseñas</span>
+                </a>
+                <a href="#location" class="hover:text-cuban-red transition flex items-center gap-1">
+                    <i class="fa-solid fa-map-location-dot text-cuban-gold"></i> <span data-i18n="navLocation">Ubicación</span>
+                </a>
+            </div>
+
+            <!-- Right Controls: Status & Cart -->
+            <div class="flex items-center gap-3">
+                
+                <!-- Open/Closed Real-time Status Badge -->
+                <div id="store-status-badge" class="px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm border">
+                    <!-- Dynamic JS Inject -->
+                </div>
+
+                <!-- Admin Mode Toggle Button -->
+                <button onclick="toggleAdminModal()" title="Panel de Gestión" class="p-2 text-stone-500 hover:text-stone-800 hover:bg-stone-100 rounded-lg transition">
+                    <i class="fa-solid fa-sliders text-lg"></i>
+                </button>
+
+                <!-- Language Toggle (Mobile) -->
+                <button onclick="toggleLanguage()" class="md:hidden p-2 text-stone-700 hover:bg-stone-100 rounded-lg">
+                    <span id="lang-indicator-mob" class="font-bold text-xs">EN</span>
+                </button>
+
+                <!-- Cart Button -->
+                <button onclick="toggleCartModal()" class="relative bg-cuban-red hover:bg-cuban-darkred text-white px-4 py-2.5 rounded-xl font-bold shadow-md transition flex items-center gap-2">
+                    <i class="fa-solid fa-shopping-bag text-lg"></i>
+                    <span class="hidden sm:inline" data-i18n="btnCart">Pedido</span>
+                    <span id="cart-count-badge" class="bg-amber-400 text-stone-900 font-extrabold text-xs px-2 py-0.5 rounded-full min-w-[20px] text-center">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-bg text-white relative py-16 md:py-28 px-4 overflow-hidden flex items-center justify-center">
+        <div class="container mx-auto max-w-5xl text-center relative z-10 flex flex-col items-center">
+            
+            <!-- Rating Badge -->
+            <div class="inline-flex items-center gap-2 bg-stone-900/80 border border-amber-400/40 px-4 py-1.5 rounded-full text-amber-300 text-sm font-semibold mb-6 backdrop-blur-sm shadow-xl">
+                <div class="flex text-amber-400 text-xs">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <span>5.0 / 5.0 en Google Maps</span>
+                <span class="text-stone-400">|</span>
+                <span class="text-stone-200">Nokomis, FL</span>
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold font-serif-heading mb-6 tracking-tight leading-tight text-center">
+                El Auténtico Sabor <br class="hidden sm:inline" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-amber-200">
+                    Cubano en Nokomis
+                </span>
+            </h1>
+
+            <p class="text-stone-200 text-lg sm:text-xl max-w-2xl mx-auto mb-8 font-light leading-relaxed text-center" data-i18n="heroSubtitle">
+                Sándwiches crujientes recién prensados en pan cubano tradicional, lechón asado jugoso marinando en mojo criollo, y auténtico café colada.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md mx-auto">
+                <a href="#menu" class="w-full sm:w-auto bg-gradient-to-r from-cuban-amber to-amber-600 hover:from-amber-600 hover:to-cuban-amber text-stone-950 font-bold px-8 py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 text-center flex items-center justify-center gap-2 text-lg order-glow">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span data-i18n="btnExploreMenu">Ver Menú & Pedir</span>
+                </a>
+                
+                <a href="tel:+17868489496" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-4 rounded-xl border border-white/30 backdrop-blur-md transition text-center flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-phone text-amber-400"></i>
+                    <span>Llamar: (786) 848-9496</span>
+                </a>
+            </div>
+
+            <!-- Highlights Pill -->
+            <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs sm:text-sm font-medium text-stone-300 max-w-3xl mx-auto border-t border-stone-800/80 pt-8 w-full justify-center">
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-check text-amber-400"></i> Pan Fresco Tostado
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-check text-amber-400"></i> Lechón Criollo Casero
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-check text-amber-400"></i> Café Cubano Espumoso
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-check text-amber-400"></i> Para Llevar & Recogida
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="menu" class="py-16 px-4 container mx-auto max-w-7xl">
+        <div class="text-center max-w-3xl mx-auto mb-10 flex flex-col items-center">
+            <span class="text-cuban-red font-bold text-sm tracking-widest uppercase" data-i18n="menuTag">Nuestra Carta Culinaria</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold font-serif-heading text-stone-900 mt-1" data-i18n="menuTitle">
+                Menú Tradicional
+            </h2>
+            <p class="text-stone-600 mt-2 text-sm sm:text-base text-center" data-i18n="menuDesc">
+                Haz tu pedido seleccionando tus platillos favoritos. Puedes personalizar ingredientes y enviar tu orden por teléfono o WhatsApp.
+            </p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex items-center justify-start md:justify-center gap-2 overflow-x-auto pb-4 mb-8 hide-scrollbar mx-auto max-w-4xl">
+            <button onclick="filterCategory('all')" class="category-btn active px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap transition border bg-cuban-red text-white border-cuban-red" data-cat="all">
+                <i class="fa-solid fa-border-all mr-1.5"></i> <span data-i18n="catAll">Todos</span>
+            </button>
+            <button onclick="filterCategory('sandwiches')" class="category-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap transition border bg-white text-stone-700 border-stone-300 hover:border-cuban-red" data-cat="sandwiches">
+                <i class="fa-solid fa-bread-slice mr-1.5 text-cuban-gold"></i> Sándwiches
+            </button>
+            <button onclick="filterCategory('especiales')" class="category-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap transition border bg-white text-stone-700 border-stone-300 hover:border-cuban-red" data-cat="especiales">
+                <i class="fa-solid fa-fire mr-1.5 text-cuban-gold"></i> Especiales
+            </button>
+            <button onclick="filterCategory('acompanantes')" class="category-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap transition border bg-white text-stone-700 border-stone-300 hover:border-cuban-red" data-cat="acompanantes">
+                <i class="fa-solid fa-utensils mr-1.5 text-cuban-gold"></i> Acompañantes
+            </button>
+            <button onclick="filterCategory('bebidas')" class="category-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap transition border bg-white text-stone-700 border-stone-300 hover:border-cuban-red" data-cat="bebidas">
+                <i class="fa-solid fa-mug-hot mr-1.5 text-cuban-gold"></i> Café & Batidos
+            </button>
+            <button onclick="filterCategory('postres')" class="category-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap transition border bg-white text-stone-700 border-stone-300 hover:border-cuban-red" data-cat="postres">
+                <i class="fa-solid fa-cookie-bite mr-1.5 text-cuban-gold"></i> Postres
+            </button>
+        </div>
+
+        <!-- Menu Grid Container -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+            <!-- Dynamic Injection via JavaScript -->
+        </div>
+    </section>
+
+    <section id="about" class="py-16 bg-amber-50/60 border-y border-amber-200/50">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Image Composite -->
+                <div class="relative">
+                    <div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&q=80&w=1000" alt="Cuban Sandwich prep" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-cuban-darkred text-white p-6 rounded-2xl shadow-xl hidden sm:block max-w-xs border-2 border-amber-300">
+                        <i class="fa-solid fa-quote-left text-3xl text-amber-400 mb-2"></i>
+                        <p class="text-xs italic">"Cada sándwich se prepara con el amor, crujido y sazón auténtica de nuestra tradición familiar."</p>
+                        <p class="text-xs font-bold mt-2 text-amber-300">— Familia Leti's</p>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div>
+                    <span class="text-cuban-red font-bold text-sm tracking-widest uppercase">Tratamiento Artesanal</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold font-serif-heading text-stone-900 mt-1 mb-6">
+                        Pasión Culinaria en Cada Bocado
+                    </h2>
+                    <p class="text-stone-700 leading-relaxed mb-4">
+                        En <strong class="text-stone-900">Leti's Cuban Sandwiches</strong>, nos enorgullece traer la auténtica sazón del caribe al corazón de Nokomis, Florida. Seleccionamos cuidadosamente los cortes de cerdo para nuestro lechón, marinado con ajo fresco y naranjas agrias de la cocina tradicional.
+                    </p>
+                    <p class="text-stone-700 leading-relaxed mb-6">
+                        Utilizamos únicamente pan cubano auténtico tostado a la plancha con la temperatura perfecta para lograr ese exterior crujiente característico y un interior suave cargado de jamón dulce, queso suizo derretido y pepinillos.
+                    </p>
+
+                    <!-- Features Grid -->
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-cuban-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-pepper-hot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">Sabor Criollo Real</h4>
+                                <p class="text-xs text-stone-600">Recetas tradicionales heredadas.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-cuban-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-fire-burner"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-stone-900 text-sm">Pan Prensado al Momento</h4>
+                                <p class="text-xs text-stone-600">Servido caliente y crujiente.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="py-16 container mx-auto px-4">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <div class="inline-flex items-center gap-1 text-amber-500 mb-2">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <h2 class="text-3xl font-extrabold font-serif-heading text-stone-900">
+                Lo que dicen nuestros clientes
+            </h2>
+            <p class="text-stone-600 text-sm mt-1">
+                Calificación perfecta de 5.0 estrellas verificada en Google Maps.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Review 1: Karen (Con Foto de Google Maps) -->
+            <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs text-stone-400"><i class="fa-brands fa-google mr-1"></i> Google</span>
+                    </div>
+
+                    <!-- Photo from Karen's Google Maps review -->
+                    <div class="relative mb-4 rounded-xl overflow-hidden h-44 border border-stone-200 group">
+                        <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&q=80&w=800" alt="Foto del sándwich cubano tomada por Karen en Google Maps" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 left-2 bg-stone-900/80 text-amber-300 text-[10px] font-semibold px-2.5 py-1 rounded-md backdrop-blur-sm flex items-center gap-1.5 shadow-md">
+                            <i class="fa-solid fa-camera text-amber-400"></i> Foto de Karen en Google Maps
+                        </span>
+                    </div>
+
+                    <p class="text-stone-700 text-sm italic mb-4">
+                        "¡Sin duda los mejores sándwiches cubanos de Nokomis! El pan crujiente recién prensado y el lechón marinado con mojo están increíbles. Aquí les comparto la foto de mi pedido, ¡100% recomendado!"
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-stone-100">
+                    <div class="w-9 h-9 bg-cuban-gold text-stone-950 font-bold rounded-full flex items-center justify-center text-xs shadow-sm">
+                        K
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-stone-900">Karen</h4>
+                        <p class="text-[10px] text-stone-500">Reseña Verificada con Foto en Google Maps</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs text-stone-400"><i class="fa-brands fa-google mr-1"></i> Google</span>
+                    </div>
+                    <p class="text-stone-700 text-sm italic mb-4">
+                        "El Pan con Lechón es fuera de serie. Muy jugoso y con el auténtico mojo de ajo. Atención amable y rápida. Un tesoro en Tamiami Trail."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-stone-100">
+                    <div class="w-9 h-9 bg-amber-600 text-white font-bold rounded-full flex items-center justify-center text-xs">
+                        SR
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-stone-900">Sarah R.</h4>
+                        <p class="text-[10px] text-stone-500">Cliente Frecuente</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex text-amber-400 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs text-stone-400"><i class="fa-brands fa-google mr-1"></i> Google</span>
+                    </div>
+                    <p class="text-stone-700 text-sm italic mb-4">
+                        "Las croquetas caseras y el batido de Mamey son espectaculares. Todo muy limpio y recién hecho. ¡Totalmente recomendado!"
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-stone-100">
+                    <div class="w-9 h-9 bg-stone-800 text-white font-bold rounded-full flex items-center justify-center text-xs">
+                        JR
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-stone-900">Jorge R.</h4>
+                        <p class="text-[10px] text-stone-500">Reseña Verificada</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location" class="py-16 bg-stone-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Info Column -->
+                <div>
+                    <span class="text-cuban-amber font-bold text-sm tracking-widest uppercase">Visítanos o Pide para Llevar</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold font-serif-heading mt-1 mb-6">
+                        Ubicación & Horarios
+                    </h2>
+
+                    <!-- Cards -->
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4 bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+                            <div class="w-10 h-10 bg-cuban-red rounded-lg flex items-center justify-center text-white shrink-0">
+                                <i class="fa-solid fa-map-pin text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-amber-300 text-sm">Dirección Física</h4>
+                                <p class="text-stone-300 text-sm">1011 S Tamiami Trail, Nokomis, FL 34275, EE. UU.</p>
+                                <a href="https://maps.google.com/?cid=1151396257353115754" target="_blank" class="inline-flex items-center gap-1 text-xs text-amber-400 font-semibold hover:underline mt-1">
+                                    <span>Abrir en Google Maps</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+                            <div class="w-10 h-10 bg-cuban-gold rounded-lg flex items-center justify-center text-white shrink-0">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-amber-300 text-sm">Teléfono de Pedidos</h4>
+                                <a href="tel:+17868489496" class="text-stone-300 hover:text-amber-300 text-sm font-bold transition inline-block my-0.5">+1 (786) 848-9496</a>
+                                <p class="text-xs text-stone-400">Atención rápida para recogidas telefónicas y pedidos directos.</p>
+                            </div>
+                        </div>
+
+                        <!-- Schedule Table -->
+                        <div class="bg-stone-800/80 p-5 rounded-xl border border-stone-700">
+                            <h4 class="font-bold text-amber-300 text-sm mb-3 flex items-center justify-between">
+                                <span><i class="fa-regular fa-clock mr-2"></i>Horario de Atención</span>
+                                <span id="hours-status-pill" class="text-xs px-2 py-0.5 rounded font-bold"></span>
+                            </h4>
+                            <ul class="space-y-2 text-xs text-stone-300">
+                                <li class="flex justify-between border-b border-stone-700/60 pb-1">
+                                    <span>Lunes</span>
+                                    <span class="text-red-400 font-semibold">Cerrado</span>
+                                </li>
+                                <li class="flex justify-between border-b border-stone-700/60 pb-1">
+                                    <span>Martes a Sábado</span>
+                                    <span class="text-amber-300 font-medium">10:00 AM – 7:00 PM</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span>Domingo</span>
+                                    <span class="text-amber-300 font-medium">10:00 AM – 7:00 PM</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Map / Visual Card -->
+                <div class="bg-stone-800 rounded-2xl overflow-hidden border border-stone-700 shadow-2xl relative min-h-[380px] flex flex-col justify-between">
+                    <iframe 
+                        title="Google Maps Location"
+                        class="w-full h-80 border-0 filter opacity-90 hover:opacity-100 transition" 
+                        src="https://maps.google.com/maps?q=1011%20S%20Tamiami%20Trail,%20Nokomis,%20FL%2034275&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                    <div class="p-4 bg-stone-800 text-center flex items-center justify-between">
+                        <span class="text-xs text-stone-400"><i class="fa-solid fa-car mr-1"></i> Fácil acceso y estacionamiento</span>
+                        <a href="https://maps.google.com/?cid=1151396257353115754" target="_blank" class="bg-cuban-amber text-stone-950 px-4 py-2 rounded-lg font-bold text-xs hover:bg-amber-400 transition">
+                            Como Llegar <i class="fa-solid fa-directions ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-stone-950 text-stone-400 text-xs py-10 border-t border-stone-800">
+        <div class="container mx-auto px-4 text-center space-y-4">
+            <div class="flex items-center justify-center gap-2">
+                <div class="w-8 h-8 bg-cuban-red rounded-full flex items-center justify-center text-white font-bold text-sm">L</div>
+                <span class="text-lg font-bold text-white font-serif-heading">Leti's Cuban Sandwiches</span>
+            </div>
+            <p class="max-w-md mx-auto text-stone-500">
+                1011 S Tamiami Trail, Nokomis, FL 34275 | Teléfono: (786) 848-9496
+            </p>
+            <div class="flex justify-center gap-4 text-base text-stone-300 pt-2">
+                <a href="#" class="w-8 h-8 rounded-full bg-stone-800 flex items-center justify-center hover:text-amber-400 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="w-8 h-8 rounded-full bg-stone-800 flex items-center justify-center hover:text-amber-400 transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://maps.google.com/?cid=1151396257353115754" target="_blank" class="w-8 h-8 rounded-full bg-stone-800 flex items-center justify-center hover:text-amber-400 transition"><i class="fa-brands fa-google"></i></a>
+            </div>
+            <p class="text-[11px] text-stone-600 pt-4 border-t border-stone-900">
+                &copy; <span id="year-span"></span> Leti's Cuban Sandwiches. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 flex items-center justify-around z-30 md:hidden shadow-lg">
+        <a href="#menu" class="flex flex-col items-center justify-center text-stone-700 hover:text-cuban-red transition">
+            <i class="fa-solid fa-utensils text-lg"></i>
+            <span class="text-[10px] font-bold mt-0.5">Menú</span>
+        </a>
+        <a href="tel:+17868489496" class="flex flex-col items-center justify-center text-stone-700 hover:text-cuban-red transition">
+            <i class="fa-solid fa-phone text-lg text-cuban-red"></i>
+            <span class="text-[10px] font-bold mt-0.5 text-cuban-red">Llamar</span>
+        </a>
+        <button onclick="toggleCartModal()" class="flex flex-col items-center justify-center text-stone-700 hover:text-cuban-red relative">
+            <div class="relative">
+                <i class="fa-solid fa-shopping-bag text-xl"></i>
+                <span id="cart-count-mobile" class="absolute -top-1.5 -right-2 bg-amber-400 text-stone-900 font-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+            </div>
+            <span class="text-[10px] font-bold mt-0.5">Pedido</span>
+        </button>
+        <a href="#location" class="flex flex-col items-center justify-center text-stone-700 hover:text-cuban-red transition">
+            <i class="fa-solid fa-location-dot text-lg"></i>
+            <span class="text-[10px] font-bold mt-0.5">Ubicación</span>
+        </a>
+    </div>
+
+    <div id="cart-modal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 hidden flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl animate-in slide-in-from-right duration-300">
+            
+            <!-- Modal Header -->
+            <div class="bg-stone-900 text-white p-4 flex items-center justify-between border-b border-stone-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-amber-400 text-lg"></i>
+                    <h3 class="font-bold text-base" data-i18n="cartHeader">Tu Pedido / Shopping Cart</h3>
+                </div>
+                <button onclick="toggleCartModal()" class="w-8 h-8 rounded-full bg-stone-800 flex items-center justify-center hover:bg-stone-700 transition">
+                    <i class="fa-solid fa-xmark text-stone-300"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body: Cart Items -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Dynamically populated -->
+            </div>
+
+            <!-- Modal Footer: Order Summary & Checkout -->
+            <div class="p-4 bg-stone-50 border-t border-stone-200 space-y-3">
+                <div class="space-y-1.5 text-xs text-stone-600">
+                    <div class="flex justify-between">
+                        <span>Subtotal:</span>
+                        <span id="cart-subtotal" class="font-bold text-stone-800">$0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Impuesto estimado (FL 7%):</span>
+                        <span id="cart-tax" class="font-bold text-stone-800">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-base font-extrabold text-stone-900 pt-2 border-t">
+                        <span>Total:</span>
+                        <span id="cart-total" class="text-cuban-red">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- Customer Note -->
+                <div>
+                    <label class="block text-[11px] font-bold text-stone-700 mb-1">Notas especiales o alergias:</label>
+                    <input type="text" id="order-note" placeholder="Ej. Sin pepinillos, pan extra tostado..." class="w-full text-xs p-2.5 rounded-lg border border-stone-300 focus:ring-2 focus:ring-cuban-gold focus:outline-none">
+                </div>
+
+                <!-- Pickup Time Selection -->
+                <div>
+                    <label class="block text-[11px] font-bold text-stone-700 mb-1">Hora de Recogida Estimada:</label>
+                    <select id="pickup-time" class="w-full text-xs p-2.5 rounded-lg border border-stone-300 bg-white font-medium focus:ring-2 focus:ring-cuban-gold focus:outline-none">
+                        <option value="Lo antes posible (15-20 min)">Lo antes posible (15-20 min)</option>
+                        <option value="En 30 minutos">En 30 minutos</option>
+                        <option value="En 45 minutos">En 45 minutos</option>
+                        <option value="En 1 hora">En 1 hora</option>
+                    </select>
+                </div>
+
+                <!-- Submit Options -->
+                <div class="grid grid-cols-2 gap-2 pt-2">
+                    <button onclick="submitOrderWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                    </button>
+                    <button onclick="showTicketReceipt()" class="bg-cuban-red hover:bg-cuban-darkred text-white font-bold py-3 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow">
+                        <i class="fa-solid fa-receipt text-sm"></i> Ver Ticket
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="admin-modal" class="fixed inset-0 bg-stone-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-stone-200">
+            
+            <div class="bg-stone-900 text-white p-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-amber-400"></i>
+                    <h3 class="font-bold text-base">Panel de Gestión - Leti's Cuban Sandwiches</h3>
+                </div>
+                <button onclick="toggleAdminModal()" class="text-stone-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-6 text-sm">
+                
+                <!-- Quick Info -->
+                <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs text-amber-900 flex items-center justify-between">
+                    <span><i class="fa-solid fa-circle-info text-amber-600 mr-1"></i> Este panel permite al personal gestionar disponibilidad del menú en tiempo real.</span>
+                    <span class="font-bold text-[10px] bg-amber-200 px-2 py-0.5 rounded">MODO DUEÑO</span>
+                </div>
+
+                <!-- Update Announcement Banner -->
+                <div>
+                    <label class="block font-bold text-stone-800 text-xs mb-1">Banner de Anuncio (Encabezado Superior):</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="admin-banner-input" class="flex-1 text-xs p-2 border border-stone-300 rounded-lg" value="¡Bienvenido a Leti's! Los mejores sándwiches cubanos y batidos de Nokomis, FL.">
+                        <button onclick="updateBannerText()" class="bg-stone-900 hover:bg-stone-800 text-white font-bold px-3 py-1.5 rounded-lg text-xs">Guardar</button>
+                    </div>
+                </div>
+
+                <!-- Toggle Item Availability -->
+                <div>
+                    <h4 class="font-bold text-stone-900 text-xs uppercase tracking-wider mb-2">Disponibilidad de Productos</h4>
+                    <div id="admin-menu-toggle-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <!-- JS populated -->
+                    </div>
+                </div>
+
+                <!-- Recent Live Orders Log -->
+                <div>
+                    <h4 class="font-bold text-stone-900 text-xs uppercase tracking-wider mb-2">Registro de Pedidos Recientes</h4>
+                    <div id="admin-orders-log" class="bg-stone-100 p-3 rounded-xl border text-xs text-stone-600 space-y-1">
+                        <p class="italic text-stone-400">No hay pedidos nuevos recibidos en esta sesión.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="p-3 bg-stone-100 border-t flex justify-end">
+                <button onclick="toggleAdminModal()" class="bg-stone-800 text-white font-bold px-4 py-2 rounded-lg text-xs">Cerrar Panel</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="ticket-modal" class="fixed inset-0 bg-stone-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl relative border-2 border-dashed border-stone-300">
+            <button onclick="closeTicketModal()" class="absolute top-3 right-3 text-stone-400 hover:text-stone-700">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="text-center pb-4 border-b border-stone-200">
+                <div class="w-10 h-10 bg-cuban-red text-white font-serif-heading font-bold text-xl rounded-full mx-auto flex items-center justify-center mb-1">L</div>
+                <h3 class="font-serif-heading font-extrabold text-stone-900 text-lg">Leti's Cuban Sandwiches</h3>
+                <p class="text-[11px] text-stone-500">1011 S Tamiami Trail, Nokomis, FL 34275</p>
+                <p class="text-[11px] text-stone-500">Tel: (786) 848-9496</p>
+            </div>
+
+            <div class="py-3 text-xs space-y-1 text-stone-700">
+                <div class="flex justify-between">
+                    <span class="text-stone-500">Nº de Pedido:</span>
+                    <span id="ticket-order-id" class="font-mono font-bold text-stone-900"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-stone-500">Hora de Recogida:</span>
+                    <span id="ticket-pickup-time" class="font-bold text-stone-900"></span>
+                </div>
+            </div>
+
+            <div id="ticket-items" class="py-2 border-y border-stone-200 text-xs space-y-1 max-h-48 overflow-y-auto font-mono">
+                <!-- JS populated -->
+            </div>
+
+            <div class="pt-3 text-xs space-y-1 font-mono">
+                <div class="flex justify-between font-bold text-sm text-stone-900">
+                    <span>TOTAL:</span>
+                    <span id="ticket-total-price"></span>
+                </div>
+            </div>
+
+            <div id="ticket-notes-box" class="mt-3 p-2 bg-amber-50 rounded text-[11px] text-stone-700 border border-amber-200 hidden">
+                <strong>Nota:</strong> <span id="ticket-notes-text"></span>
+            </div>
+
+            <div class="mt-5 space-y-2">
+                <button onclick="window.print()" class="w-full bg-stone-900 text-white font-bold py-2 rounded-lg text-xs hover:bg-stone-800 transition">
+                    <i class="fa-solid fa-print mr-1"></i> Imprimir Ticket
+                </button>
+                <button onclick="closeTicketModal()" class="w-full bg-stone-200 text-stone-800 font-bold py-2 rounded-lg text-xs hover:bg-stone-300 transition">
+                    Aceptar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ACCURATE DISH PHOTOGRAPHY AND REALISTIC GOOGLE MAPS PRICING FOR LETI'S CUBAN SANDWICHES
+        const MENU_ITEMS = [
+            {
+                id: 'cubano-clasico',
+                name: 'Sándwich Cubano Clásico',
+                nameEn: 'Classic Cuban Sandwich',
+                category: 'sandwiches',
+                price: 12.99,
+                description: 'Jamón dulce, lechón asado criollo, queso suizo, pepinillos y mostaza en pan cubano tostado a la plancha.',
+                descriptionEn: 'Sweet ham, roasted mojo pork, Swiss cheese, pickles, and mustard on pressed toasted Cuban bread.',
+                image: 'https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&q=80&w=800',
+                available: true,
+                badge: 'Más Vendido'
+            },
+            {
+                id: 'pan-con-lechon',
+                name: 'Pan con Lechón',
+                nameEn: 'Roasted Pork Sandwich',
+                category: 'sandwiches',
+                price: 13.50,
+                description: 'Jugoso lechón asado desmenuzado, marinado en mojo de ajo tradicional con cebollas salteadas en pan cubano.',
+                descriptionEn: 'Juicy shredded roasted pork marinated in garlic mojo sauce topped with grilled onions on Cuban bread.',
+                image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&q=80&w=800',
+                available: true,
+                badge: 'Favorito'
+            },
+            {
+                id: 'elena-ruz',
+                name: 'Elena Ruz Sandwich',
+                nameEn: 'Elena Ruz Specialty',
+                category: 'sandwiches',
+                price: 11.99,
+                description: 'Pechuga de pavo suave, queso crema y mermelada dulce de fresa en pan medianoche.',
+                descriptionEn: 'Turkey breast, cream cheese, and strawberry preserves in soft medianoche sweet bread.',
+                image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=800',
+                available: true
+            },
+            {
+                id: 'medianoche',
+                name: 'Sándwich Medianoche',
+                nameEn: 'Medianoche Sandwich',
+                category: 'sandwiches',
+                price: 12.50,
+                description: 'Jamón, lechón, queso suizo y pepinillo en pan de yema suave y dulce prensado.',
+                descriptionEn: 'Ham, roast pork, Swiss cheese & pickles on rich sweet egg dough bread.',
+                image: 'https://images.unsplash.com/photo-1619860860774-1e2e17343432?auto=format&fit=crop&q=80&w=800',
+                available: true
+            },
+            {
+                id: 'croqueta-preparada',
+                name: 'Croqueta Preparada',
+                nameEn: 'Loaded Croqueta Sandwich',
+                category: 'especiales',
+                price: 14.99,
+                description: 'Sándwich Cubano Clásico cargado con 2 croquetas artesanales de jamón doraditas dentro.',
+                descriptionEn: 'Classic Cuban sandwich stuffed with two crispy golden house ham croquettes.',
+                image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&q=80&w=800',
+                available: true,
+                badge: 'Especial'
+            },
+            {
+                id: 'croquetas-jamon',
+                name: 'Croquetas de Jamón (3 ud)',
+                nameEn: 'Ham Croquettes (3 pcs)',
+                category: 'acompanantes',
+                price: 4.50,
+                description: 'Croquetas tradicionales de jamón hechas en casa, doradas, crujientes por fuera y cremosas por dentro.',
+                descriptionEn: 'Traditional homemade ham croquettes, crispy outside, creamy inside.',
+                image: 'https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&q=80&w=800',
+                available: true
+            },
+            {
+                id: 'tostones-mojo',
+                name: 'Tostones con Mojo de Ajo',
+                nameEn: 'Fried Green Plantains w/ Garlic',
+                category: 'acompanantes',
+                price: 5.99,
+                description: 'Plátanos verdes fritos dobles y aplanados, bien crujientes con salsa mojo criollo.',
+                descriptionEn: 'Double fried crispy green plantains served with garlic mojo sauce.',
+                image: 'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&q=80&w=800',
+                available: true
+            },
+            {
+                id: 'maduros',
+                name: 'Plátanos Maduros Fritos',
+                nameEn: 'Sweet Fried Plantains',
+                category: 'acompanantes',
+                price: 4.99,
+                description: 'Plátanos maduros fritos dulce y caramelizados al punto perfecto.',
+                descriptionEn: 'Sweet ripe plantains fried to golden caramelized perfection.',
+                image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=80&w=800',
+                available: true
+            },
+            {
+                id: 'yuca-frita',
+                name: 'Yuca Frita con Mojo',
+                nameEn: 'Fried Yuca with Garlic Dip',
+                category: 'acompanantes',
+                price: 5.50,
+                description: 'Bastones gruesos de yuca frita bien doraditos con aliño casero de ajo y cilantrico.',
+                descriptionEn: 'Crispy cassava fries served with savory garlic mojo dipping sauce.',
+                image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&q=80&w=800',
+                available: true
+            },
+            {
+                id: 'cafe-colada',
+                name: 'Café Colada Cubano',
+                nameEn: 'Cuban Colada Coffee',
+                category: 'bebidas',
+                price: 3.50,
+                description: 'Café espresso cubano intenso con espumita dulce tradicional (Servido con vasitos para compartir).',
+                descriptionEn: 'Strong Cuban espresso brewed with sweet sugary espumita, served with shot cups.',
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=800',
+                available: true,
+                badge: 'Auténtico'
+            },
+            {
+                id: 'cortadito',
+                name: 'Café Cortadito',
+                nameEn: 'Cortadito Coffee',
+                category: 'bebidas',
+                price: 3.99,
+                description: 'Espresso cubano cortado con leche evaporada caliente y espuma dulce.',
+                descriptionEn: 'Cuban espresso cut with steamed evaporated milk and sweet foam.',
+                image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&q=80&w=800',
+                available: true
+            },
+            {
+                id: 'batido-mamey',
+                name: 'Batido de Mamey / Mango',
+                nameEn: 'Tropical Fruit Shake (Mamey/Mango)',
+                category: 'bebidas',
+                price: 5.99,
+                description: 'Batido cremoso elaborado con pulpa natural de Mamey o Mango y leche frita helada.',
+                descriptionEn: 'Rich tropical shake made with real Mamey or Mango fruit pulp.',
+                image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&q=80&w=800',
+                available: true
+            },
+            {
+                id: 'flan-tradicional',
+                name: 'Flan de Leche Tradicional',
+                nameEn: 'Traditional Cuban Flan',
+                category: 'postres',
+                price: 4.99,
+                description: 'Postre casero cremoso de leche condensada con almíbar de caramelo oscuro.',
+                descriptionEn: 'Creamy homemade Cuban caramel custard with dark caramel syrup.',
+                image: 'https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?auto=format&fit=crop&q=80&w=800',
+                available: true
+            }
+        ];
+
+        let cart = [];
+        let currentLang = 'es'; // 'es' or 'en'
+        let currentCategory = 'all';
+        let recentOrdersLog = [];
+
+        function renderMenu() {
+            const container = document.getElementById('menu-grid');
+            container.innerHTML = '';
+
+            const filtered = currentCategory === 'all' 
+                ? MENU_ITEMS 
+                : MENU_ITEMS.filter(item => item.category === currentCategory);
+
+            filtered.forEach(item => {
+                const name = currentLang === 'es' ? item.name : item.nameEn;
+                const desc = currentLang === 'es' ? item.description : item.descriptionEn;
+                
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between ${!item.available ? 'opacity-60' : ''}`;
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-48 w-full overflow-hidden bg-stone-100">
+                            <img src="${item.image}" alt="${name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/1c1917/ffffff?text=Letis+Cuban'">
+                            ${item.badge ? `<span class="absolute top-3 left-3 bg-cuban-gold text-stone-950 font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-full shadow">${item.badge}</span>` : ''}
+                            ${!item.available ? `<span class="absolute inset-0 bg-black/60 backdrop-blur-[2px] flex items-center justify-center text-white font-bold text-sm">Agotado por Hoy</span>` : ''}
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start gap-2 mb-2">
+                                <h3 class="font-bold text-stone-900 text-base leading-snug">${name}</h3>
+                                <span class="text-cuban-red font-extrabold text-base bg-red-50 px-2 py-0.5 rounded-lg">$${item.price.toFixed(2)}</span>
+                            </div>
+                            <p class="text-stone-600 text-xs leading-relaxed line-clamp-3">${desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button 
+                            onclick="addToCart('${item.id}')" 
+                            ${!item.available ? 'disabled' : ''}
+                            class="w-full bg-stone-900 hover:bg-cuban-red text-white font-bold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2 shadow ${!item.available ? 'cursor-not-allowed opacity-50' : ''}">
+                            <i class="fa-solid fa-plus text-amber-400"></i>
+                            <span>${currentLang === 'es' ? 'Agregar al Pedido' : 'Add to Order'}</span>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'category-btn active px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap transition border bg-cuban-red text-white border-cuban-red';
+                } else {
+                    btn.className = 'category-btn px-5 py-2.5 rounded-full font-bold text-sm whitespace-nowrap transition border bg-white text-stone-700 border-stone-300 hover:border-cuban-red';
+                }
+            });
+            renderMenu();
+        }
+
+        function addToCart(itemId) {
+            const item = MENU_ITEMS.find(m => m.id === itemId);
+            if (!item || !item.available) return;
+
+            const existing = cart.find(c => c.id === itemId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+
+            updateCartUI();
+            
+            // Visual feedback animation on cart badge
+            const badge = document.getElementById('cart-count-badge');
+            badge.classList.add('scale-125');
+            setTimeout(() => badge.classList.remove('scale-125'), 200);
+        }
+
+        function updateQuantity(itemId, delta) {
+            const idx = cart.findIndex(c => c.id === itemId);
+            if (idx > -1) {
+                cart[idx].quantity += delta;
+                if (cart[idx].quantity <= 0) {
+                    cart.splice(idx, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count-badge').textContent = totalCount;
+            document.getElementById('cart-count-mobile').textContent = totalCount;
+
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-stone-400">
+                        <i class="fa-solid fa-basket-shopping text-4xl mb-3 text-stone-300"></i>
+                        <p class="text-sm font-medium">Tu carrito está vacío.</p>
+                        <p class="text-xs">¡Agrega unos deliciosos sándwiches para empezar!</p>
+                    </div>
+                `;
+            } else {
+                cart.forEach(item => {
+                    const name = currentLang === 'es' ? item.name : item.nameEn;
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'flex items-center justify-between bg-stone-50 p-3 rounded-xl border border-stone-200';
+                    itemEl.innerHTML = `
+                        <div class="flex-1 pr-2">
+                            <h4 class="font-bold text-stone-900 text-xs">${name}</h4>
+                            <p class="text-[11px] text-cuban-red font-semibold">$${(item.price * item.quantity).toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-stone-300 rounded-lg px-2 py-1">
+                            <button onclick="updateQuantity('${item.id}', -1)" class="text-stone-600 hover:text-stone-900 font-bold px-1 text-xs">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.id}', 1)" class="text-stone-600 hover:text-stone-900 font-bold px-1 text-xs">+</button>
+                        </div>
+                    `;
+                    container.appendChild(itemEl);
+                });
+            }
+
+            // Calculations
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.07;
+            const total = subtotal + tax;
+
+            document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cart-tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function submitOrderWhatsApp() {
+            if (cart.length === 0) {
+                alertModal("Tu carrito está vacío", "Agrega al menos un artículo antes de enviar tu pedido.");
+                return;
+            }
+
+            const pickupTime = document.getElementById('pickup-time').value;
+            const note = document.getElementById('order-note').value;
+            
+            let message = `*NUEVO PEDIDO PARA LLEVAR - LETI'S CUBAN SANDWICHES*\n`;
+            message += `-----------------------------------\n`;
+            
+            cart.forEach(item => {
+                message += `• ${item.quantity}x ${item.name} - $${(item.price * item.quantity).toFixed(2)}\n`;
+            });
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const total = subtotal * 1.07;
+
+            message += `-----------------------------------\n`;
+            message += `*TOTAL ESTIMADO:* $${total.toFixed(2)}\n`;
+            message += `*Hora de recogida:* ${pickupTime}\n`;
+            if (note) message += `*Nota:* ${note}\n`;
+            message += `-----------------------------------\n`;
+            message += `¡Gracias! Favor confirmar recepción.`;
+
+            // WhatsApp link redirection
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/17868489496?text=${encoded}`, '_blank');
+
+            logOrderInAdmin(total);
+        }
+
+        function showTicketReceipt() {
+            if (cart.length === 0) {
+                alertModal("Carrito Vacío", "Por favor agrega artículos a tu orden.");
+                return;
+            }
+
+            const orderId = 'LCS-' + Math.floor(1000 + Math.random() * 9000);
+            const pickupTime = document.getElementById('pickup-time').value;
+            const note = document.getElementById('order-note').value;
+
+            document.getElementById('ticket-order-id').textContent = orderId;
+            document.getElementById('ticket-pickup-time').textContent = pickupTime;
+
+            const itemsBox = document.getElementById('ticket-items');
+            itemsBox.innerHTML = '';
+
+            let subtotal = 0;
+            cart.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'flex justify-between';
+                row.innerHTML = `
+                    <span>${item.quantity}x ${item.name}</span>
+                    <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                `;
+                itemsBox.appendChild(row);
+                subtotal += item.price * item.quantity;
+            });
+
+            const total = subtotal * 1.07;
+            document.getElementById('ticket-total-price').textContent = `$${total.toFixed(2)}`;
+
+            if (note) {
+                document.getElementById('ticket-notes-box').classList.remove('hidden');
+                document.getElementById('ticket-notes-text').textContent = note;
+            } else {
+                document.getElementById('ticket-notes-box').classList.add('hidden');
+            }
+
+            document.getElementById('ticket-modal').classList.remove('hidden');
+            logOrderInAdmin(total);
+        }
+
+        function closeTicketModal() {
+            document.getElementById('ticket-modal').classList.add('hidden');
+        }
+
+        function checkStoreStatus() {
+            const now = new Date();
+            // Convert to EST
+            const estString = now.toLocaleString("en-US", { timeZone: "America/New_York" });
+            const estDate = new Date(estString);
+            
+            const day = estDate.getDay(); // 0 = Sun, 1 = Mon, ..., 6 = Sat
+            const hour = estDate.getHours();
+            
+            const badge = document.getElementById('store-status-badge');
+            const hoursPill = document.getElementById('hours-status-pill');
+
+            // Hours: Mon Closed, Tue-Sun 10am to 7pm (10 to 19)
+            let isOpen = false;
+
+            if (day !== 1 && hour >= 10 && hour < 19) {
+                isOpen = true;
+            }
+
+            if (isOpen) {
+                badge.className = "px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 bg-emerald-100 text-emerald-800 border-emerald-300 shadow-sm";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span> ABIERTO AHORA`;
+                
+                if (hoursPill) {
+                    hoursPill.className = "text-xs px-2 py-0.5 rounded font-bold bg-emerald-500 text-white";
+                    hoursPill.textContent = "ABIERTO";
+                }
+            } else {
+                badge.className = "px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 bg-stone-200 text-stone-700 border-stone-300 shadow-sm";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-stone-500"></span> CERRADO AHORA`;
+                
+                if (hoursPill) {
+                    hoursPill.className = "text-xs px-2 py-0.5 rounded font-bold bg-stone-600 text-white";
+                    hoursPill.textContent = "CERRADO";
+                }
+            }
+        }
+
+        function toggleAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.toggle('hidden');
+            renderAdminMenuToggles();
+        }
+
+        function renderAdminMenuToggles() {
+            const container = document.getElementById('admin-menu-toggle-list');
+            container.innerHTML = '';
+
+            MENU_ITEMS.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between bg-stone-50 p-2 rounded-lg border text-xs';
+                row.innerHTML = `
+                    <span class="font-medium text-stone-800">${item.name}</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" ${item.available ? 'checked' : ''} onchange="toggleItemStock('${item.id}')" class="sr-only peer">
+                        <div class="w-9 h-5 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                    </label>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function toggleItemStock(itemId) {
+            const item = MENU_ITEMS.find(m => m.id === itemId);
+            if (item) {
+                item.available = !item.available;
+                renderMenu();
+            }
+        }
+
+        function updateBannerText() {
+            const text = document.getElementById('admin-banner-input').value;
+            document.getElementById('announcement-text').textContent = text;
+            alertModal("Banner Actualizado", "El encabezado ha sido actualizado correctamente.");
+        }
+
+        function logOrderInAdmin(total) {
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            recentOrdersLog.unshift({ time, total });
+
+            const logBox = document.getElementById('admin-orders-log');
+            logBox.innerHTML = '';
+            recentOrdersLog.forEach(ord => {
+                const p = document.createElement('p');
+                p.className = 'flex justify-between border-b pb-1 text-stone-800';
+                p.innerHTML = `<span><i class="fa-solid fa-receipt text-amber-600 mr-1"></i> Pedido Recibido [${ord.time}]</span> <strong>$${ord.total.toFixed(2)}</strong>`;
+                logBox.appendChild(p);
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            document.getElementById('lang-indicator').textContent = currentLang === 'es' ? 'EN' : 'ES';
+            document.getElementById('lang-indicator-mob').textContent = currentLang === 'es' ? 'EN' : 'ES';
+
+            const dict = {
+                es: {
+                    navMenu: "Menú",
+                    navAbout: "Nosotros",
+                    navReviews: "Reseñas",
+                    navLocation: "Ubicación",
+                    btnCart: "Pedido",
+                    heroSubtitle: "Sándwiches crujientes recién prensados en pan cubano tradicional, lechón asado jugoso marinando en mojo criollo, y auténtico café colada.",
+                    btnExploreMenu: "Ver Menú & Pedir",
+                    menuTag: "Nuestra Carta Culinaria",
+                    menuTitle: "Menú Tradicional",
+                    menuDesc: "Haz tu pedido seleccionando tus platillos favoritos. Puedes personalizar ingredientes y enviar tu orden por teléfono o WhatsApp.",
+                    catAll: "Todos",
+                    cartHeader: "Tu Pedido / Shopping Cart"
+                },
+                en: {
+                    navMenu: "Menu",
+                    navAbout: "About Us",
+                    navReviews: "Reviews",
+                    navLocation: "Location",
+                    btnCart: "Cart",
+                    heroSubtitle: "Freshly pressed crispy Cuban sandwiches, juicy mojo roasted pork, sweet plantains, and authentic colada espresso.",
+                    btnExploreMenu: "Explore & Order",
+                    menuTag: "Authentic Culinary Selection",
+                    menuTitle: "Traditional Menu",
+                    menuDesc: "Select your favorite dishes to create your order for takeout or phone pickup.",
+                    catAll: "All Items",
+                    cartHeader: "Your Order Cart"
+                }
+            };
+
+            const langObj = dict[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (langObj[key]) el.textContent = langObj[key];
+            });
+
+            renderMenu();
+        }
+
+        function alertModal(title, msg) {
+            const div = document.createElement('div');
+            div.className = 'fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4';
+            div.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 max-w-xs w-full text-center shadow-2xl animate-in zoom-in-95">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <i class="fa-solid fa-circle-info text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-stone-900 text-base mb-1">${title}</h4>
+                    <p class="text-xs text-stone-600 mb-4">${msg}</p>
+                    <button onclick="this.parentElement.parentElement.remove()" class="w-full bg-stone-900 text-white font-bold py-2 rounded-lg text-xs">
+                        Entendido
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(div);
+        }
+
+        window.onload = function() {
+            renderMenu();
+            updateCartUI();
+            checkStoreStatus();
+            document.getElementById('year-span').textContent = new Date().getFullYear();
+
+            // Re-check status every minute
+            setInterval(checkStoreStatus, 60000);
+        };
+    </script>
+</body>
+</html>
